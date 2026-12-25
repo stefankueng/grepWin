@@ -27,6 +27,8 @@ jobs:
             dir: Release
           - platform: x64
             dir: Release64
+          - platform: ARM64
+            dir: ReleaseARM64
 
     steps:
     - uses: actions/checkout@v7
@@ -61,6 +63,8 @@ jobs:
         sed -i "s/\`$WCDATE\`$/$WCDATE/gm" ./src/last/version.h
         msbuild -m -p:Configuration=${{env.BUILD_CONFIGURATION}} -p:Platform=${{matrix.platform}} -warnAsError ${{env.SOLUTION_FILE_PATH}}
         Copy-Item "./bin/${{matrix.dir}}/grepWin.exe" -Destination "./bin/${{matrix.dir}}/grepWin-${{matrix.platform}}_portable.exe"
+        # The installer has no ARM64 version yet
+        if ("${{matrix.platform}}" -eq "ARM64") { exit $LASTEXITCODE }
         Set-Location -Path "./src/Setup"
         if ("${{matrix.platform}}" -eq "x64") {
           New-Item -ItemType "directory" -Path . -Name "x64"
@@ -82,6 +86,7 @@ jobs:
           name: grepWin-${{matrix.platform}}_portable
           path: bin/${{matrix.dir}}/grepWin-${{matrix.platform}}_portable.exe
     - name: Upload artifacts for ${{matrix.platform}} msi
+      if: matrix.platform != 'ARM64'
       uses: actions/upload-artifact@v7
       with:
           name: grepWin-${{matrix.platform}}-msi
