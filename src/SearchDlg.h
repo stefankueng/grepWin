@@ -107,6 +107,7 @@ protected:
     template <typename CharT = char>
     int         SearchByFilePath(CSearchInfo& sInfo, const std::wstring& searchRoot, const std::wstring& searchExpression, const std::wstring& replaceExpression, UINT syntaxFlags, UINT matchFlags, bool misaligned, CharT* dummy = nullptr);
     int         SearchDecodedData(CSearchInfo& sInfo, const char* data, size_t size, const std::wstring& searchExpression, UINT syntaxFlags, UINT matchFlags, bool misaligned, bool utf16);
+    int         SearchFileStart(CSearchInfo& sInfo, const std::wstring& searchExpression, UINT syntaxFlags, UINT matchFlags);
     void        SendResult(const CSearchInfo& sInfo, const int nCount);
     void        SearchFile(CSearchInfo sInfo, const std::wstring& searchRoot);
 
@@ -200,6 +201,7 @@ private:
     FILETIME                         m_date2;
     bool                             m_bNoSaveSettings;
     bool                             m_bReplace;
+    uint64_t                         m_searchSizeLimit; // in bytes, 0: search whole files
     bool                             m_bConfirmationOnReplace;
     bool                             m_showContent;
     bool                             m_showContentSet;
