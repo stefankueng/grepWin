@@ -649,7 +649,7 @@ msgstr "Slegs lêers wat ooreenstem met die patroon word deursoek.\r\nGebruik \"
 
 #. Resource IDs: (1097)
 msgid "only search the first part of each file, in KB (0 = whole file, replacing always uses the whole file)"
-msgstr ""
+msgstr "soek slegs die eerste deel van elke lêer, in KB (0 = hele lêer, vervanging gebruik altyd die hele lêer)"
 
 #. Resource IDs: (176)
 msgid "open list with recent entries"
