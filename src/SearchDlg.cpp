@@ -4386,7 +4386,7 @@ int CSearchDlg::SearchOnTextFile(CSearchInfo& sInfo, const std::wstring& searchR
                 {
                     // Regex is more resource-intensive.
                     replaced.append(startIter, whatC[0].first);
-                    regex_replace(replacedIter, whatC[0].first, whatC[0].second, wRegEx, std::ref(replaceFmt), mFlags);
+                    whatC.format(replacedIter, std::ref(replaceFmt), mFlags);
                 }
                 startIter = whatC[0].second;
                 if (startIter == whatC[0].first) // ^$
@@ -4857,13 +4857,13 @@ int CSearchDlg::SearchByFilePath(CSearchInfo& sInfo, const std::wstring& searchR
                     {
                         std::wstring replaced;
                         auto         replacedIter = std::back_inserter(replaced);
-                        regex_replace(replacedIter, whatC[0].first, whatC[0].second, regEx, std::ref(replaceFmt), mFlags);
+                        whatC.format(replacedIter, std::ref(replaceFmt), mFlags);
                         outFileBufA.sputn(reinterpret_cast<const char*>(replaced.c_str()), replaced.length() * 2);
                     }
                     else
                     {
                         std::ostreambuf_iterator<char> outIter(&outFileBufA);
-                        regex_replace(outIter, whatC[0].first, whatC[0].second, regEx, std::ref(replaceFmt), mFlags);
+                        whatC.format(outIter, std::ref(replaceFmt), mFlags);
                     }
                 }
                 startIter = whatC[0].second;
