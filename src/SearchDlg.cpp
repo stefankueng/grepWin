@@ -104,6 +104,17 @@ struct ThemeColors
     }
 };
 
+// returns the number of bytes to search from the start of each file, 0 means the whole file
+uint64_t GetSearchSizeLimit()
+{
+    constexpr uint64_t maxLimitKB = 1024 * 1024; // the start of the file is kept in memory
+    const auto         limitKB    = bPortable ? _wtoi(g_iniFile.GetValue(L"settings", L"searchlimitkb", L"0"))
+                                              : static_cast<int>(static_cast<DWORD>(CRegStdDWORD(L"Software\\grepWin\\searchlimitkb", 0)));
+    if (limitKB <= 0)
+        return 0;
+    return (std::min)(static_cast<uint64_t>(limitKB), maxLimitKB) * 1024;
+}
+
 void drawRedEditBox(HWND hWnd, WPARAM wParam, bool isDark)
 {
     // make the border of the edit control red in case
@@ -343,6 +354,7 @@ CSearchDlg::CSearchDlg(HWND hParent)
     , m_date2({})
     , m_bNoSaveSettings(false)
     , m_bReplace(false)
+    , m_searchSizeLimit(0)
     , m_bConfirmationOnReplace(true)
     , m_showContent(false)
     , m_showContentSet(false)
@@ -3813,6 +3825,9 @@ DWORD CSearchDlg::SearchThread()
         }
     }
 
+    // a replace always has to work on whole files
+    m_searchSizeLimit = m_bReplace ? 0 : GetSearchSizeLimit();
+
     SendMessage(*this, SEARCH_START, 0, 0);
 
     // use a thread pool:
@@ -4532,6 +4547,79 @@ std::wstring DecodeMultibyteData(const char* data, size_t size, UINT codePage, b
     return text;
 }
 
+// gives access to the encoding detection for data that is only the start of a file
+class CTextFileStart : public CTextFile
+{
+public:
+    UnicodeType GetTypeOf(std::string& data, __int64 fileSize) const
+    {
+        // the detection takes an odd size as a sign that the file is not UTF-16
+        auto size = static_cast<int>(data.size());
+        if (size > 0 && (size % 2) != (fileSize % 2))
+            --size;
+        return CheckUnicodeType(reinterpret_cast<BYTE*>(data.data()), size);
+    }
+};
+
+int GetNullbyteCountForBinary(__int64 size)
+{
+    const auto nNullCount = bPortable ? _wtoi(g_iniFile.GetValue(L"settings", L"nullbytes", L"0"))
+                                      : static_cast<int>(static_cast<DWORD>(CRegStdDWORD(L"Software\\grepWin\\nullbytes", 0)));
+    if (nNullCount <= 0)
+        return 0;
+    constexpr __int64 oneMB = 1024 * 1024;
+    return nNullCount * (static_cast<int>(size / oneMB) + 1);
+}
+
+bool ReadFileStart(const std::wstring& path, uint64_t size, std::string& data)
+{
+    // same handling of long paths as in CTextFile::Load()
+    const bool         isUnc    = path.starts_with(L"\\\\");
+    const std::wstring longPath = isUnc ? L"\\\\?\\UNC" + path.substr(1) : L"\\\\?\\" + path;
+    CAutoFile          hFile    = CreateFile(longPath.c_str(), GENERIC_READ, FILE_SHARE_READ | FILE_SHARE_WRITE | FILE_SHARE_DELETE,
+                                             nullptr, OPEN_EXISTING, FILE_FLAG_SEQUENTIAL_SCAN, nullptr);
+    if (!hFile)
+        return false;
+
+    try
+    {
+        data.resize(static_cast<size_t>(size));
+    }
+    catch (const std::exception&)
+    {
+        return false;
+    }
+    DWORD bytesRead = 0;
+    if (!ReadFile(hFile, data.data(), static_cast<DWORD>(data.size()), &bytesRead, nullptr))
+        return false;
+    data.resize(bytesRead);
+    return true;
+}
+
+// returns the size of the data without a UTF-8 sequence at the end that got cut in the middle
+size_t SizeWithoutIncompleteUtf8(const std::string& data)
+{
+    size_t pos      = data.size();
+    size_t trailing = 0;
+    while (pos > 0 && trailing < 3 && (static_cast<unsigned char>(data[pos - 1]) & 0xC0) == 0x80)
+    {
+        --pos;
+        ++trailing;
+    }
+    if (pos == 0)
+        return data.size();
+
+    const auto lead   = static_cast<unsigned char>(data[pos - 1]);
+    size_t     needed = 0;
+    if ((lead & 0xE0) == 0xC0)
+        needed = 1;
+    else if ((lead & 0xF0) == 0xE0)
+        needed = 2;
+    else if ((lead & 0xF8) == 0xF0)
+        needed = 3;
+    return trailing < needed ? pos - 1 : data.size();
+}
+
 std::wstring ConvertToWstring(const std::string_view& str, CTextFile::UnicodeType encoding)
 {
     std::wstring strW;
@@ -4638,6 +4726,7 @@ int CSearchDlg::SearchDecodedData(CSearchInfo& sInfo, const char* data, size_t s
     int                                                nFound  = 0;
     std::vector<long>                                  matchPositions;
     std::vector<long>                                  matchLengths;
+    std::vector<std::wstring>                          captures;
     while (!m_cancelled && startIt < end)
     {
         if (!boost::regex_search(startIt, end, whatC, wRegEx, mFlags, start))
@@ -4649,6 +4738,8 @@ int CSearchDlg::SearchDecodedData(CSearchInfo& sInfo, const char* data, size_t s
 
         matchPositions.push_back(static_cast<long>(whatC[0].first - start));
         matchLengths.push_back(static_cast<long>(whatC[0].length()));
+        if (m_bCaptureSearch)
+            captures.push_back(whatC.format(m_replaceString, mFlags));
 
         startIt = whatC[0].second;
         if (startIt == whatC[0].first && startIt < end)
@@ -4674,6 +4765,17 @@ int CSearchDlg::SearchDecodedData(CSearchInfo& sInfo, const char* data, size_t s
         long       colMatch  = textOffset.ColumnFromPosition(posMatchHead, lineStart);
         long       lenMatch  = matchLengths[i];
 
+        if (m_bCaptureSearch)
+        {
+            // as in SearchOnTextFile(): one capture result per line
+            const auto& capture = sInfo.matchLinesMap.try_emplace(lineStart, captures[i]).first->second;
+            sInfo.matchLinesNumbers.push_back(static_cast<DWORD>(lineStart));
+            sInfo.matchColumnsNumbers.push_back(static_cast<DWORD>(colMatch));
+            sInfo.matchLengths.push_back(static_cast<DWORD>(capture.length()));
+            ++sInfo.matchCount;
+            continue;
+        }
+
         for (long line = lineStart; line <= lineEnd; ++line)
         {
             if (!sInfo.matchLinesMap.contains(line))
@@ -4686,7 +4788,7 @@ int CSearchDlg::SearchDecodedData(CSearchInfo& sInfo, const char* data, size_t s
                 const bool validLine  = lineStartPos != static_cast<size_t>(-1) && lineEndPos != static_cast<size_t>(-1) && lineStartPos < text.size() && lineEndPos >= lineStartPos;
                 const auto clampedEnd = validLine ? (std::min)(lineEndPos, text.size()) : 0;
                 const auto lineLength = validLine ? clampedEnd - lineStartPos : 0;
-                if (validLine && lineLength > 0 && lineLength < 4096)
+                if (validLine && lineLength > 0 && (lineLength < 4096 || m_searchSizeLimit > 0))
                     sInfo.matchLinesMap[line] = text.substr(lineStartPos, lineLength);
                 else
                     sInfo.matchLinesMap[line] = L"";
@@ -4992,26 +5094,97 @@ void CSearchDlg::SendResult(const CSearchInfo& sInfo, const int nCount)
         SendMessage(*this, SEARCH_FOUND, bAsResult, reinterpret_cast<LPARAM>(&sInfo));
 }
 
+int CSearchDlg::SearchFileStart(CSearchInfo& sInfo, const std::wstring& searchExpression, UINT syntaxFlags, UINT matchFlags)
+{
+    std::string data;
+    if (!ReadFileStart(sInfo.filePath, m_searchSizeLimit, data))
+    {
+        sInfo.readError = true;
+        return -1;
+    }
+
+    CTextFile::UnicodeType type = CTextFile::Binary;
+    if (!m_bForceBinary)
+    {
+        CTextFileStart textFile;
+        const auto     nNullCount = GetNullbyteCountForBinary(static_cast<__int64>(data.size()));
+        if (nNullCount > 0)
+            textFile.SetNullbyteCountForBinary(nNullCount);
+        type = textFile.GetTypeOf(data, sInfo.fileSize);
+        if (m_bUTF8 && type != CTextFile::Binary)
+            type = CTextFile::UTF8;
+    }
+    sInfo.encoding = type;
+    if (type == CTextFile::Binary && !m_bIncludeBinary && !m_bForceBinary)
+        return -1;
+
+    std::vector<CTextFile::UnicodeType> encodingTries;
+    switch (type)
+    {
+        case CTextFile::Binary:
+            encodingTries = {CTextFile::UTF8, CTextFile::Ansi, CTextFile::Unicode_Le, CTextFile::Unicode_Be};
+            break;
+        case CTextFile::Unicode_Le:
+        {
+            encodingTries     = {type};
+            bool hasBOM       = false;
+            bool inconclusive = false;
+            int  skip         = 0;
+            if (GetCodepageFromBuf(data.data(), static_cast<int>(data.size()), hasBOM, inconclusive, skip) == 1201)
+                encodingTries.push_back(CTextFile::Unicode_Be);
+        }
+        break;
+        default:
+            encodingTries = {type};
+            break;
+    }
+
+    // the data ends where the limit is, not where the line, the word or the file ends
+    matchFlags |= boost::match_not_eol | boost::match_not_eow | boost::match_not_eob;
+
+    int nCount = -1;
+    for (auto assumption : encodingTries)
+    {
+        const bool isUtf16 = assumption == CTextFile::Unicode_Le || assumption == CTextFile::Unicode_Be;
+        size_t     size    = data.size();
+        if (assumption == CTextFile::UTF8)
+            size = SizeWithoutIncompleteUtf8(data);
+        sInfo.encoding = assumption;
+        try
+        {
+            nCount = SearchDecodedData(sInfo, data.data(), size, searchExpression, syntaxFlags, matchFlags, false, isUtf16);
+            if (isUtf16 && type == CTextFile::Binary)
+                nCount += SearchDecodedData(sInfo, data.data(), size, searchExpression, syntaxFlags, matchFlags, true, isUtf16);
+            sInfo.exception.clear();
+        }
+        catch (const std::exception& ex)
+        {
+            sInfo.exception = CUnicodeUtils::StdGetUnicode(ex.what());
+        }
+        if (nCount > 0 || m_cancelled)
+            break;
+    }
+    if (nCount <= 0)
+        sInfo.encoding = type;
+    return nCount;
+}
+
 void CSearchDlg::SearchFile(CSearchInfo sInfo, const std::wstring& searchRoot)
 {
     CTextFile              textFile;
     CTextFile::UnicodeType type        = CTextFile::AutoType;
     bool                   bLoadResult = false;
-    if (m_bForceBinary)
+    const bool             bStartOnly  = m_searchSizeLimit > 0 && sInfo.fileSize > static_cast<__int64>(m_searchSizeLimit);
+    if (bStartOnly || m_bForceBinary)
     {
         type = CTextFile::Binary;
     }
     else
     {
         ProfileTimer profile((L"file load and parse: " + sInfo.filePath).c_str());
-        auto         nNullCount = bPortable ? _wtoi(g_iniFile.GetValue(L"settings", L"nullbytes", L"0"))
-                                            : static_cast<int>(static_cast<DWORD>(CRegStdDWORD(L"Software\\grepWin\\nullbytes", 0)));
+        const auto   nNullCount = GetNullbyteCountForBinary(sInfo.fileSize);
         if (nNullCount > 0)
-        {
-            constexpr __int64 oneMB = 1024 * 1024;
-            auto              megs  = sInfo.fileSize / oneMB;
-            textFile.SetNullbyteCountForBinary(nNullCount * (static_cast<int>(megs) + 1));
-        }
+            textFile.SetNullbyteCountForBinary(nNullCount);
         bLoadResult = textFile.Load(sInfo.filePath.c_str(), type, m_bUTF8, m_cancelled);
     }
 
@@ -5042,7 +5215,11 @@ void CSearchDlg::SearchFile(CSearchInfo sInfo, const std::wstring& searchRoot)
         matchFlags |= boost::match_not_dot_newline;
 
     // bLoadResult = false;    // test SearchByFilePath()
-    if (type == CTextFile::AutoType) // reading the file failed
+    if (bStartOnly)
+    {
+        nCount = SearchFileStart(sInfo, searchExpression, syntaxFlags, matchFlags);
+    }
+    else if (type == CTextFile::AutoType) // reading the file failed
     {
         sInfo.readError = true;
     }

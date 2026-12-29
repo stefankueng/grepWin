@@ -291,7 +291,7 @@ BEGIN
     LTEXT           "Convert newlines to regex newline tags:",IDC_STATIC,7,5,146,20
 END
 
-IDD_SETTINGS DIALOGEX 0, 0, 317, 227
+IDD_SETTINGS DIALOGEX 0, 0, 317, 247
 STYLE DS_SETFONT | WS_POPUP | WS_CAPTION | WS_SYSMENU | WS_THICKFRAME
 CAPTION "grepWin Settings"
 FONT 9, "Segoe UI", 400, 0, 0x1
@@ -305,17 +305,19 @@ BEGIN
     COMBOBOX        IDC_LANGUAGE,170,71,140,30,CBS_DROPDOWNLIST | CBS_SORT | WS_VSCROLL | WS_TABSTOP
     LTEXT           "number of NULL bytes per MB allowed for a file to still be considered text instead of binary",IDC_STATIC3,7,85,241,17
     EDITTEXT        IDC_NUMNULL,261,86,40,14,ES_RIGHT | ES_AUTOHSCROLL | ES_NUMBER
-    CONTROL         "Escape key closes grepWin",IDC_ESCKEY,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,7,106,294,10
+    LTEXT           "only search the first part of each file, in KB (0 = whole file, replacing always uses the whole file)",IDC_STATIC5,7,105,241,17
+    EDITTEXT        IDC_SEARCHLIMIT,261,106,40,14,ES_RIGHT | ES_AUTOHSCROLL | ES_NUMBER
+    CONTROL         "Escape key closes grepWin",IDC_ESCKEY,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,7,126,294,10
     CONTROL         "Create backup files in a separate folder",IDC_BACKUPINFOLDER,
-                    "Button",BS_AUTOCHECKBOX | WS_TABSTOP,7,119,294,10
+                    "Button",BS_AUTOCHECKBOX | WS_TABSTOP,7,139,294,10
     CONTROL         "Don't warn when replacing without creating backups",IDC_NOWARNINGIFNOBACKUP,
-                    "Button",BS_AUTOCHECKBOX | WS_TABSTOP,7,132,294,10
-    CONTROL         "Only one instance",IDC_ONLYONE,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,7,145,294,10
-    CONTROL         "Check for updates",IDC_DOUPDATECHECKS,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,7,157,294,10
-    CONTROL         "Dark mode",IDC_DARKMODE,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,7,169,294,10
-    LTEXT           "",IDC_DARKMODEINFO,17,179,179,23,WS_DISABLED
-    DEFPUSHBUTTON   "OK",IDOK,204,206,50,13
-    PUSHBUTTON      "Cancel",IDCANCEL,259,206,50,13
+                    "Button",BS_AUTOCHECKBOX | WS_TABSTOP,7,152,294,10
+    CONTROL         "Only one instance",IDC_ONLYONE,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,7,165,294,10
+    CONTROL         "Check for updates",IDC_DOUPDATECHECKS,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,7,177,294,10
+    CONTROL         "Dark mode",IDC_DARKMODE,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,7,189,294,10
+    LTEXT           "",IDC_DARKMODEINFO,17,199,179,23,WS_DISABLED
+    DEFPUSHBUTTON   "OK",IDOK,204,226,50,13
+    PUSHBUTTON      "Cancel",IDCANCEL,259,226,50,13
 END
 
 

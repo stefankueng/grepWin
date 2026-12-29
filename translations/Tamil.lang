@@ -647,6 +647,10 @@ msgstr "ஒரு எம்பிக்கு சுழிய பைட்டு
 msgid "only files that match this pattern are searched.\r\nText match extended. Use \"|\" as the delimiter.\r\nExample: *.cpp|*.h"
 msgstr "இந்த வடிவத்துடன் பொருந்தக்கூடிய கோப்புகள் மட்டுமே தேடப்படுகின்றன.\r\n உரை பொருத்தம் நீட்டிக்கப்பட்டது. பயன்படுத்த \"|\" பிரிப்பானாக.\r\n எடுத்துக்காட்டு: *.cpp | *.h"
 
+#. Resource IDs: (1097)
+msgid "only search the first part of each file, in KB (0 = whole file, replacing always uses the whole file)"
+msgstr ""
+
 #. Resource IDs: (176)
 msgid "open list with recent entries"
 msgstr "அண்மைக் கால உள்ளீடுகளுடன் பட்டியலைத் திற"

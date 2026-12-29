@@ -203,6 +203,8 @@
 #define IDC_LF                          1094
 #define IDC_BOTH                        1095
 #define IDC_REPLACEINFOUNDFILES         1096
+#define IDC_STATIC5                     1097
+#define IDC_SEARCHLIMIT                 1098
 #define ID_REMOVEBOOKMARK               32771
 #define ID_DUMMY_RENAMEPRESET           32774
 #define ID_RENAMEBOOKMARK               32775
@@ -215,7 +217,7 @@
 #define _APS_NO_MFC                     1
 #define _APS_NEXT_RESOURCE_VALUE        141
 #define _APS_NEXT_COMMAND_VALUE         32776
-#define _APS_NEXT_CONTROL_VALUE         1097
+#define _APS_NEXT_CONTROL_VALUE         1099
 #define _APS_NEXT_SYMED_VALUE           110
 #endif
 #endif
