@@ -2,6 +2,7 @@
   <Configurations>
     <Platform Name="Win32" />
     <Platform Name="x64" />
+    <Platform Name="ARM64" />
   </Configurations>
   <Folder Name="/.nuget/">
     <File Path=".nuget/NuGet.Config" />
@@ -13,6 +14,7 @@
     <File Path="src/Setup/setup.build" />
     <File Path="src/Setup/Setup.wxs" />
     <Project Path="src/Setup/CustomActions/CustomActions.vcxproj" Id="454d5fcc-e25a-4b45-9ca2-01abb0fa5181">
+      <Build Solution="*|ARM64" Project="false" />
       <BuildType Project="Release" />
     </Project>
   </Folder>
