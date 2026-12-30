@@ -1,0 +1,144 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|Win32">
+      <Configuration>Debug</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Debug|ARM64">
+      <Configuration>Debug</Configuration>
+      <Platform>ARM64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|Win32">
+      <Configuration>Release</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|ARM64">
+      <Configuration>Release</Configuration>
+      <Platform>ARM64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{6B1F3C5E-2D8A-4E7B-9C41-8A5D0F2E7B13}</ProjectGuid>
+    <RootNamespace>grepWinTests</RootNamespace>
+    <SolutionDir Condition="$(SolutionDir) == '' Or $(SolutionDir) == '*Undefined*'">$(MSBuildThisFileDirectory)..\</SolutionDir>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <CharacterSet>Unicode</CharacterSet>
+    <PlatformToolset>v145</PlatformToolset>
+    <UseDebugLibraries Condition="'$(Configuration)'=='Debug'">true</UseDebugLibraries>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <PropertyGroup Label="Vcpkg">
+    <VcpkgEnableManifest>true</VcpkgEnableManifest>
+    <VcpkgUseStatic>true</VcpkgUseStatic>
+  </PropertyGroup>
+  <PropertyGroup>
+    <OutDir Condition="'$(Platform)'=='Win32'">$(SolutionDir)bin\$(Configuration)\tests\</OutDir>
+    <IntDir Condition="'$(Platform)'=='Win32'">$(SolutionDir)obj\$(Configuration)\tests\</IntDir>
+    <OutDir Condition="'$(Platform)'=='x64'">$(SolutionDir)bin\$(Configuration)64\tests\</OutDir>
+    <IntDir Condition="'$(Platform)'=='x64'">$(SolutionDir)obj\$(Configuration)64\tests\</IntDir>
+    <OutDir Condition="'$(Platform)'=='ARM64'">$(SolutionDir)bin\$(Configuration)ARM64\tests\</OutDir>
+    <IntDir Condition="'$(Platform)'=='ARM64'">$(SolutionDir)obj\$(Configuration)ARM64\tests\</IntDir>
+  </PropertyGroup>
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <AdditionalIncludeDirectories>..\src;..\ext\sktoolslib;..\ext\compact_enc_det;..\src\last</AdditionalIncludeDirectories>
+      <PrecompiledHeader>Use</PrecompiledHeader>
+      <PreprocessorDefinitions>WIN32;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <WarningLevel>Level4</WarningLevel>
+      <LanguageStandard>stdcpp20</LanguageStandard>
+      <TreatAngleIncludeAsExternal>true</TreatAngleIncludeAsExternal>
+      <ExternalWarningLevel>TurnOffAllWarnings</ExternalWarningLevel>
+    </ClCompile>
+    <Link>
+      <SubSystem>Console</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <AdditionalDependencies>shlwapi.lib;Urlmon.lib;UxTheme.lib;Msimg32.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)'=='Debug'">
+    <ClCompile>
+      <Optimization>Disabled</Optimization>
+      <RuntimeLibrary>MultiThreadedDebug</RuntimeLibrary>
+      <PreprocessorDefinitions>_DEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ClCompile>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)'=='Release'">
+    <ClCompile>
+      <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
+      <PreprocessorDefinitions>NDEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ClCompile>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Platform)'!='Win32'">
+    <ClCompile>
+      <PreprocessorDefinitions>WIN64;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ClCompile>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include="SearchTest.cpp" />
+    <ClCompile Include="..\src\stdafx.cpp">
+      <PrecompiledHeader>Create</PrecompiledHeader>
+    </ClCompile>
+    <!-- the application sources, except grepWin.cpp which contains the entry point -->
+    <ClCompile Include="..\ext\sktoolslib\AeroControls.cpp" />
+    <ClCompile Include="..\ext\sktoolslib\AeroGlass.cpp" />
+    <ClCompile Include="..\ext\sktoolslib\AutoComplete.cpp" />
+    <ClCompile Include="..\ext\sktoolslib\BaseDialog.cpp" />
+    <ClCompile Include="..\ext\sktoolslib\BaseWindow.cpp" />
+    <ClCompile Include="..\ext\sktoolslib\BrowseFolder.cpp" />
+    <ClCompile Include="..\ext\sktoolslib\CmdLineParser.cpp" />
+    <ClCompile Include="..\ext\sktoolslib\DarkModeHelper.cpp" />
+    <ClCompile Include="..\ext\sktoolslib\DebugOutput.cpp" />
+    <ClCompile Include="..\ext\sktoolslib\DirFileEnum.cpp" />
+    <ClCompile Include="..\ext\sktoolslib\DlgResizer.cpp" />
+    <ClCompile Include="..\ext\sktoolslib\DropFiles.cpp" />
+    <ClCompile Include="..\ext\sktoolslib\EditDoubleClick.cpp" />
+    <ClCompile Include="..\ext\sktoolslib\FileDropTarget.cpp" />
+    <ClCompile Include="..\ext\sktoolslib\Hash.cpp" />
+    <ClCompile Include="..\ext\sktoolslib\InfoRtfDialog.cpp" />
+    <ClCompile Include="..\ext\sktoolslib\Language.cpp" />
+    <ClCompile Include="..\ext\sktoolslib\Monitor.cpp" />
+    <ClCompile Include="..\ext\sktoolslib\PackageRegistration.cpp" />
+    <ClCompile Include="..\ext\sktoolslib\PathUtils.cpp" />
+    <ClCompile Include="..\ext\sktoolslib\PreserveChdir.cpp" />
+    <ClCompile Include="..\ext\sktoolslib\RegHistory.cpp" />
+    <ClCompile Include="..\ext\sktoolslib\Registry.cpp" />
+    <ClCompile Include="..\ext\sktoolslib\StringUtils.cpp" />
+    <ClCompile Include="..\ext\sktoolslib\SysImageList.cpp" />
+    <ClCompile Include="..\ext\sktoolslib\SysInfo.cpp" />
+    <ClCompile Include="..\ext\sktoolslib\TempFile.cpp" />
+    <ClCompile Include="..\ext\sktoolslib\TextFile.cpp" />
+    <ClCompile Include="..\ext\sktoolslib\UnicodeUtils.cpp" />
+    <ClCompile Include="..\src\AboutDlg.cpp" />
+    <ClCompile Include="..\src\Bookmarks.cpp" />
+    <ClCompile Include="..\src\BookmarksDlg.cpp" />
+    <ClCompile Include="..\src\MultiLineEditDlg.cpp" />
+    <ClCompile Include="..\src\NameDlg.cpp" />
+    <ClCompile Include="..\src\NewlinesDlg.cpp" />
+    <ClCompile Include="..\src\RegexReplaceFormatter.cpp" />
+    <ClCompile Include="..\src\RegexTestDlg.cpp" />
+    <ClCompile Include="..\src\SearchDlg.cpp" />
+    <ClCompile Include="..\src\SearchInfo.cpp" />
+    <ClCompile Include="..\src\Settings.cpp" />
+    <ClCompile Include="..\src\ShellContextMenu.cpp" />
+    <ClCompile Include="..\src\Theme.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\ext\compact_enc_det.vcxproj">
+      <Project>{76f5b9bf-002b-4244-b3f6-cc5ae0d0b35f}</Project>
+    </ProjectReference>
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+</Project>

@@ -2,6 +2,7 @@
   "dependencies": [
     "boost-iostreams",
     "boost-regex",
-    "boost-filesystem"
+    "boost-filesystem",
+    "gtest"
   ]
 }

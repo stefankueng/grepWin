@@ -16,3 +16,4 @@
 /src/Setup/x64
 /vcpkg_installed
 /ext/compact_enc_det.vcxproj.user
+/tests/grepWinTests.vcxproj.user

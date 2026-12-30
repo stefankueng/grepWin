@@ -1,0 +1,141 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <ClCompile Include="SearchTest.cpp" />
+    <ClCompile Include="..\src\stdafx.cpp" />
+    <ClCompile Include="..\src\AboutDlg.cpp">
+      <Filter>grepWin</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\Bookmarks.cpp">
+      <Filter>grepWin</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\BookmarksDlg.cpp">
+      <Filter>grepWin</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\MultiLineEditDlg.cpp">
+      <Filter>grepWin</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\NameDlg.cpp">
+      <Filter>grepWin</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\NewlinesDlg.cpp">
+      <Filter>grepWin</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\RegexReplaceFormatter.cpp">
+      <Filter>grepWin</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\RegexTestDlg.cpp">
+      <Filter>grepWin</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\SearchDlg.cpp">
+      <Filter>grepWin</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\SearchInfo.cpp">
+      <Filter>grepWin</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\Settings.cpp">
+      <Filter>grepWin</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\Theme.cpp">
+      <Filter>grepWin</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\ShellContextMenu.cpp">
+      <Filter>grepWin</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ext\sktoolslib\AeroControls.cpp">
+      <Filter>sktoolslib</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ext\sktoolslib\AeroGlass.cpp">
+      <Filter>sktoolslib</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ext\sktoolslib\AutoComplete.cpp">
+      <Filter>sktoolslib</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ext\sktoolslib\BaseDialog.cpp">
+      <Filter>sktoolslib</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ext\sktoolslib\BaseWindow.cpp">
+      <Filter>sktoolslib</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ext\sktoolslib\BrowseFolder.cpp">
+      <Filter>sktoolslib</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ext\sktoolslib\CmdLineParser.cpp">
+      <Filter>sktoolslib</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ext\sktoolslib\DebugOutput.cpp">
+      <Filter>sktoolslib</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ext\sktoolslib\DirFileEnum.cpp">
+      <Filter>sktoolslib</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ext\sktoolslib\DlgResizer.cpp">
+      <Filter>sktoolslib</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ext\sktoolslib\EditDoubleClick.cpp">
+      <Filter>sktoolslib</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ext\sktoolslib\FileDropTarget.cpp">
+      <Filter>sktoolslib</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ext\sktoolslib\Hash.cpp">
+      <Filter>sktoolslib</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ext\sktoolslib\InfoRtfDialog.cpp">
+      <Filter>sktoolslib</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ext\sktoolslib\Language.cpp">
+      <Filter>sktoolslib</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ext\sktoolslib\Monitor.cpp">
+      <Filter>sktoolslib</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ext\sktoolslib\PackageRegistration.cpp">
+      <Filter>sktoolslib</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ext\sktoolslib\PathUtils.cpp">
+      <Filter>sktoolslib</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ext\sktoolslib\PreserveChdir.cpp">
+      <Filter>sktoolslib</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ext\sktoolslib\RegHistory.cpp">
+      <Filter>sktoolslib</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ext\sktoolslib\Registry.cpp">
+      <Filter>sktoolslib</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ext\sktoolslib\StringUtils.cpp">
+      <Filter>sktoolslib</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ext\sktoolslib\SysImageList.cpp">
+      <Filter>sktoolslib</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ext\sktoolslib\SysInfo.cpp">
+      <Filter>sktoolslib</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ext\sktoolslib\TempFile.cpp">
+      <Filter>sktoolslib</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ext\sktoolslib\TextFile.cpp">
+      <Filter>sktoolslib</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ext\sktoolslib\UnicodeUtils.cpp">
+      <Filter>sktoolslib</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ext\sktoolslib\DropFiles.cpp">
+      <Filter>sktoolslib</Filter>
+    </ClCompile>
+    <ClCompile Include="..\ext\sktoolslib\DarkModeHelper.cpp">
+      <Filter>sktoolslib</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="grepWin">
+      <UniqueIdentifier>{fe311aa1-e569-4e6f-bae2-f470d77d5d8f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="sktoolslib">
+      <UniqueIdentifier>{9b3d40be-e8fb-4204-9e98-eecfdfef35e1}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+</Project>
