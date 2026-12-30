@@ -401,6 +401,38 @@ bool isRegexValid(const std::wstring& searchString)
     }
     return bValid;
 }
+
+// collects the pieces of plain text found at the start of binary data
+std::string ExtractTextPieces(const BYTE* buf, DWORD bufSize)
+{
+    constexpr DWORD  maxScanSize    = 2048;
+    constexpr size_t minPieceLength = 6;
+
+    std::string text;
+    std::string piece;
+    auto        addPiece = [&]() {
+        if (piece.size() >= minPieceLength)
+        {
+            text += piece;
+            // keeps the pieces from merging into words or multibyte chars
+            text += '\n';
+        }
+        piece.clear();
+    };
+
+    const DWORD scanSize = min(bufSize, maxScanSize);
+    for (DWORD i = 0; i < scanSize; ++i)
+    {
+        const BYTE c = buf[i];
+        // bytes >= 0x80 are part of the text: they are what identifies the codepage
+        if ((c >= 0x20 && c != 0x7F) || c == '\t' || c == '\r' || c == '\n')
+            piece += static_cast<char>(c);
+        else
+            addPiece();
+    }
+    addPiece();
+    return text;
+}
 } // namespace
 
 // ReSharper disable once CppInconsistentNaming
@@ -4722,13 +4754,13 @@ size_t SizeWithoutIncompleteUtf8(const std::string& data)
     return trailing < needed ? pos - 1 : data.size();
 }
 
-std::wstring ConvertToWstring(const std::string_view& str, CTextFile::UnicodeType encoding)
+std::wstring ConvertToWstring(const std::string_view& str, CTextFile::UnicodeType encoding, UINT codePage)
 {
     std::wstring strW;
     switch (encoding)
     {
         case CTextFile::Ansi:
-            strW = MultibyteToWide(str, false);
+            strW = DecodeMultibyteData(str.data(), str.size(), codePage, false);
             break;
         case CTextFile::UTF8:
             strW = UTF8ToWide(str, false);
@@ -5163,7 +5195,7 @@ int CSearchDlg::SearchByFilePath(CSearchInfo& sInfo, const std::wstring& searchR
                         lenMatchLength = min(lenMatchLength, static_cast<DWORD>(sLineA.length() - sInfo.matchColumnsNumbers[mp]));
                         if (!sInfo.matchLinesMap.contains(pos))
                         {
-                            auto sLine               = ConvertToWstring(sLineA, sInfo.encoding);
+                            auto sLine               = ConvertToWstring(sLineA, sInfo.encoding, sInfo.codePage);
                             sInfo.matchLinesMap[pos] = sLine;
                         }
                         sInfo.matchLengths.push_back(lenMatchLength);
@@ -5287,7 +5319,19 @@ void CSearchDlg::SearchFile(CSearchInfo sInfo, const std::wstring& searchRoot)
         const auto   nNullCount = GetNullbyteCountForBinary(sInfo.fileSize);
         if (nNullCount > 0)
             textFile.SetNullbyteCountForBinary(nNullCount);
-        textFile.SetCodePageCallback([](const BYTE* buf, DWORD bufSize) {
+        textFile.SetCodePageCallback([this](const BYTE* buf, DWORD bufSize, bool isBinary) -> UINT {
+            std::string textPieces;
+            if (isBinary)
+            {
+                if (!m_bIncludeBinary)
+                    return CP_ACP; // the file won't be searched
+                textPieces = ExtractTextPieces(buf, bufSize);
+                if (textPieces.empty())
+                    return CP_ACP;
+                buf     = reinterpret_cast<const BYTE*>(textPieces.data());
+                bufSize = static_cast<DWORD>(textPieces.size());
+            }
+
             int  bytesConsumed = 0;
             bool isReliable    = false;
             UINT encoding      = CP_ACP;
@@ -5320,6 +5364,12 @@ void CSearchDlg::SearchFile(CSearchInfo sInfo, const std::wstring& searchRoot)
                     }
                 }
             }
+
+            // binary files are searched byte wise: ASCII would lose all other chars
+            // of the search string, and UTF-16/32/7 are no byte encodings
+            if (isBinary && (encoding == 20127 || encoding == 1200 || encoding == 1201 ||
+                             encoding == 12000 || encoding == 12001 || encoding == CP_UTF7))
+                encoding = CP_ACP;
 
             return encoding;
         });
