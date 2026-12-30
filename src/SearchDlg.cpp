@@ -4826,7 +4826,7 @@ std::basic_string<char> ConvertToString<char>(const std::wstring& str, CTextFile
 };
 
 template <>
-std::basic_string<wchar_t> ConvertToString<wchar_t>(const std::wstring& str, CTextFile::UnicodeType encoding, UINT codePage /*CP_ACP*/, wchar_t*)
+std::basic_string<wchar_t> ConvertToString<wchar_t>(const std::wstring& str, CTextFile::UnicodeType encoding, UINT /*CP_ACP*/, wchar_t*)
 {
     if (encoding == CTextFile::Unicode_Be)
         return utf16Swap(str);
