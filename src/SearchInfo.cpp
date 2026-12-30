@@ -1,6 +1,6 @@
 // grepWin - regex search and replace for Windows
 
-// Copyright (C) 2007-2008, 2012-2014, 2021-2024 - Stefan Kueng
+// Copyright (C) 2007-2008, 2012-2014, 2021-2024, 2026 - Stefan Kueng
 
 // This program is free software; you can redistribute it and/or
 // modify it under the terms of the GNU General Public License
@@ -151,9 +151,9 @@ bool CSearchInfo::operator<(const CSearchInfo& other) const
     if (matchCount != other.matchCount)
         return matchCount < other.matchCount;
     if (readError != other.readError)
-        return readError != other.readError;
+        return readError < other.readError;
     if (folder != other.folder)
-        return folder != other.folder;
+        return folder < other.folder;
     if (CompareFileTime(&modifiedTime, &other.modifiedTime) != 0)
         return CompareFileTime(&modifiedTime, &other.modifiedTime) < 0;
     if (matchLinesNumbers != other.matchLinesNumbers)
