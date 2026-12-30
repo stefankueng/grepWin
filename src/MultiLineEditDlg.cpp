@@ -1,6 +1,6 @@
 // grepWin - regex search and replace for Windows
 
-// Copyright (C) 2011-2013, 2019-2021, 2024 - Stefan Kueng
+// Copyright (C) 2011-2013, 2019-2021, 2024, 2026 - Stefan Kueng
 
 // This program is free software; you can redistribute it and/or
 // modify it under the terms of the GNU General Public License
@@ -22,7 +22,7 @@
 
 #include "NewlinesDlg.h"
 #include "Theme.h"
-#include "../sktoolslib/StringUtils.h"
+#include "../ext/sktoolslib/StringUtils.h"
 
 #include <string>
 #include <Richedit.h>

@@ -64,6 +64,12 @@
 #include <string>
 #include <utility>
 
+#include "compact_enc_det/compact_enc_det.h"
+#include "util/encodings/encodings.pb.h"
+#include "util/languages/languages.pb.h"
+#include <mlang.h>
+#include <wrl/client.h>
+
 #include <boost/regex.hpp>
 #include <boost/iostreams/device/mapped_file.hpp>
 #include <boost/filesystem/path.hpp>
@@ -82,6 +88,102 @@ namespace
 
 constexpr auto SearchEditSubclassID = 4321;
 std::wstring   g_utf8ReplaceWarningShownForSearchPath;
+
+struct ICaseComp
+{
+    bool operator()(const std::string& lhs, const std::string& rhs) const
+    {
+        return _stricmp(lhs.c_str(), rhs.c_str()) < 0;
+    }
+};
+
+static std::map<std::string, int, ICaseComp> encodings = {
+    {"csISOLatin1 ", 28591},
+    {"l1", 28591},
+    {"latin3", 28593},
+    {"csISOLatin3", 28593},
+    {"iso-ir-109", 28593},
+    {"l3", 28593},
+    {"ISO-8859-13", 28603},
+    {"ISO-8859-13", 28603},
+    {"iso-celtic", 28604},
+    {"latin8", 28604},
+    {"ISO_8859-14", 28604},
+    {"ISO-8859-14", 28604},
+    {"18", 28604},
+    {"iso-ir-199", 28604},
+    {"Latin-9", 28605},
+    {"ISO_8859-15", 28605},
+    {"ISO-8859-15", 28605},
+    {"IBM437", 437},
+    {"cp437", 437},
+    {"437", 437},
+    {"csPC8CodePage437", 437},
+    {"IBM720", 720},
+    {"cp720", 720},
+    {"oem720", 720},
+    {"720", 720},
+    {"IBM737", 737},
+    {"cp737", 737},
+    {"oem737", 737},
+    {"737", 737},
+    {"IBM775", 775},
+    {"cp775", 775},
+    {"oem775", 775},
+    {"775", 775},
+    {"IBM850", 850},
+    {"cp850", 850},
+    {"oem850", 850},
+    {"850", 850},
+    {"oem852", 852},
+    {"852", 852},
+    {"IBM855", 855},
+    {"cp855", 855},
+    {"oem855", 855},
+    {"855", 855},
+    {"csIBM855", 855},
+    {"IBM857", 857},
+    {"cp857", 857},
+    {"oem857", 857},
+    {"857", 857},
+    {"IBM858", 858},
+    {"cp858", 858},
+    {"oem858", 858},
+    {"858", 858},
+    {"IBM860", 860},
+    {"cp860", 860},
+    {"oem860", 860},
+    {"860", 860},
+    {"IBM861", 861},
+    {"cp861", 861},
+    {"oem861", 861},
+    {"861", 861},
+    {"IBM862", 862},
+    {"cp862", 862},
+    {"oem862", 862},
+    {"862", 862},
+    {"IBM863", 863},
+    {"cp863", 863},
+    {"oem863", 863},
+    {"863", 863},
+    {"IBM865", 865},
+    {"cp865", 865},
+    {"oem865", 865},
+    {"865", 865},
+    {"oem866", 866},
+    {"866", 866},
+    {"IBM869", 869},
+    {"cp869", 869},
+    {"oem869", 869},
+    {"869", 869},
+    {"gb18030", 936},
+    {"windows-949", 949},
+    {"csEUCKR", 51949},
+    {"tis-620", 874},
+    {"x-mac-cyrillic", 10007},
+    {"xmaccyrillic", 10007},
+    {"koi8_u", 21866},
+    {"koi8_r", 20866}};
 
 // Theme-aware color helper
 struct ThemeColors
@@ -1238,12 +1340,12 @@ LRESULT CSearchDlg::DlgFunc(HWND hwndDlg, UINT uMsg, WPARAM wParam, LPARAM lPara
                     else
                     {
                         // Look for duplicates.
-                        bool exists = false;
+                        bool   exists      = false;
                         size_t substrBegin = 0;
                         for (;;)
                         {
                             size_t sepPos = m_searchPath.find(L'|', substrBegin);
-                            exists = m_searchPath.compare(substrBegin, sepPos - substrBegin, newPath) == 0;
+                            exists        = m_searchPath.compare(substrBegin, sepPos - substrBegin, newPath) == 0;
                             if (exists || sepPos == std::wstring::npos)
                                 break;
                             substrBegin = sepPos + 1;
@@ -1499,7 +1601,7 @@ LRESULT CSearchDlg::DoCommand(int id, int msg)
                         auto compactReplaceString = compactStrings(m_replaceString, 60);
                         auto msgText              = CStringUtils::Format(static_cast<LPCWSTR>(TranslatedString(hResource, IDS_REPLACECONFIRM).c_str()),
                                                                          compactSearchString.c_str(),
-                                                            compactReplaceString.empty() ? static_cast<LPCWSTR>(TranslatedString(hResource, IDS_ANEMPTYSTRING).c_str()) : compactReplaceString.c_str());
+                                                                         compactReplaceString.empty() ? static_cast<LPCWSTR>(TranslatedString(hResource, IDS_ANEMPTYSTRING).c_str()) : compactReplaceString.c_str());
                         if (::MessageBox(*this, msgText.c_str(), L"grepWin", MB_ICONQUESTION | MB_YESNO) != IDYES)
                         {
                             break;
@@ -3119,8 +3221,8 @@ LRESULT CSearchDlg::DoListNotify(LPNMITEMACTIVATE lpNMItemActivate)
             {
                 auto trimmedMatchText = matchText.substr(iShow, maxLineLength);
                 matchText             = (iShow > 0 ? L"..." : L"") +
-                            trimmedMatchText +
-                            (trimmedMatchText.size() < matchText.size() ? L"..." : L"");
+                                        trimmedMatchText +
+                                        (trimmedMatchText.size() < matchText.size() ? L"..." : L"");
             }
             matchString += CStringUtils::Format(sFormat.c_str(), pInfo->matchLinesNumbers[subIndex], matchText.c_str());
         }
@@ -4356,15 +4458,15 @@ int CSearchDlg::SearchOnTextFile(CSearchInfo& sInfo, const std::wstring& searchR
     start = textFile.GetFileString().begin();
     end   = textFile.GetFileString().end();
     boost::match_results<std::wstring::const_iterator> whatC;
-    boost::wregex                                      wRegEx           = boost::wregex(expr, syntaxFlags);
-    boost::match_flag_type                             mFlags           = static_cast<boost::match_flag_type>(matchFlags);
+    boost::wregex                                      wRegEx       = boost::wregex(expr, syntaxFlags);
+    boost::match_flag_type                             mFlags       = static_cast<boost::match_flag_type>(matchFlags);
 
-    size_t                                             count            = textFile.GetFileString().size();
-    size_t                                             remainder        = count % (SEARCHBLOCKSIZE / 2);
-    std::wstring::const_iterator                       startIter        = start;
-    std::wstring::const_iterator                       blockEnd         = start + remainder;
+    size_t                                             count        = textFile.GetFileString().size();
+    size_t                                             remainder    = count % (SEARCHBLOCKSIZE / 2);
+    std::wstring::const_iterator                       startIter    = start;
+    std::wstring::const_iterator                       blockEnd     = start + remainder;
 
-    std::wstring                                       filePathTemp     = sInfo.filePath + L".grepwinreplaced";
+    std::wstring                                       filePathTemp = sInfo.filePath + L".grepwinreplaced";
     RegexReplaceFormatter<wchar_t>                     replaceFmt(replaceExpression);
     std::wstring                                       replaced;
     auto                                               replacedIter = std::back_inserter(replaced);
@@ -4644,13 +4746,13 @@ std::wstring ConvertToWstring(const std::string_view& str, CTextFile::UnicodeTyp
 } // namespace
 
 template <typename CharT = char>
-std::basic_string<CharT> ConvertToString(const std::wstring& /*str*/, CTextFile::UnicodeType /*encoding*/, CharT* /*dummy*/ = nullptr)
+std::basic_string<CharT> ConvertToString(const std::wstring& /*str*/, CTextFile::UnicodeType /*encoding*/, UINT codePage /*CP_ACP*/, CharT* /*dummy*/ = nullptr)
 {
     return {};
 };
 
 template <>
-std::basic_string<char> ConvertToString<char>(const std::wstring& str, CTextFile::UnicodeType encoding, char*)
+std::basic_string<char> ConvertToString<char>(const std::wstring& str, CTextFile::UnicodeType encoding, UINT codePage /*CP_ACP*/, char*)
 {
     switch (encoding)
     {
@@ -4683,7 +4785,7 @@ std::basic_string<char> ConvertToString<char>(const std::wstring& str, CTextFile
             return strLe;
         }
         case CTextFile::Ansi:
-            return CUnicodeUtils::StdGetANSI(str);
+            return CUnicodeUtils::StdGetANSI(str, true, codePage);
         case CTextFile::UTF8:
             return CUnicodeUtils::StdGetUTF8(str);
         default:
@@ -4692,7 +4794,7 @@ std::basic_string<char> ConvertToString<char>(const std::wstring& str, CTextFile
 };
 
 template <>
-std::basic_string<wchar_t> ConvertToString<wchar_t>(const std::wstring& str, CTextFile::UnicodeType encoding, wchar_t*)
+std::basic_string<wchar_t> ConvertToString<wchar_t>(const std::wstring& str, CTextFile::UnicodeType encoding, UINT codePage /*CP_ACP*/, wchar_t*)
 {
     if (encoding == CTextFile::Unicode_Be)
         return utf16Swap(str);
@@ -4706,7 +4808,7 @@ int CSearchDlg::SearchDecodedData(CSearchInfo& sInfo, const char* data, size_t s
     if (utf16)
         text = DecodeUtf16Data(data, size, sInfo.encoding == CTextFile::Unicode_Be, misaligned, stripBom);
     else
-        text = DecodeMultibyteData(data, size, sInfo.encoding == CTextFile::UTF8 ? CP_UTF8 : CP_ACP, stripBom);
+        text = DecodeMultibyteData(data, size, sInfo.encoding == CTextFile::UTF8 ? CP_UTF8 : sInfo.codePage, stripBom);
     if (text.empty())
         return 0;
 
@@ -4824,8 +4926,8 @@ int CSearchDlg::SearchByFilePath(CSearchInfo& sInfo, const std::wstring& searchR
     if (!inFile.is_open())
         return -1;
 
-    const char*       inData   = inFile.data();
-    size_t            inSize   = inFile.size();
+    const char* inData = inFile.data();
+    size_t      inSize = inFile.size();
     if (!m_bReplace && !m_bCaptureSearch && inSize <= SEARCHBLOCKSIZE)
     {
         const int nCount = SearchDecodedData(sInfo, inData, inSize, searchExpression, syntaxFlags, matchFlags, misaligned, sizeof(CharT) > 1);
@@ -4870,7 +4972,7 @@ int CSearchDlg::SearchByFilePath(CSearchInfo& sInfo, const std::wstring& searchR
     }
     end                           = reinterpret_cast<const CharT*>(inData + skipSize + workSize);
 
-    std::basic_string<CharT> expr = ConvertToString<CharT>(searchExpression, sInfo.encoding);
+    std::basic_string<CharT> expr = ConvertToString<CharT>(searchExpression, sInfo.encoding, sInfo.codePage);
 
     if (!m_bUseRegex && m_bWholeWords)
     {
@@ -4879,18 +4981,18 @@ int CSearchDlg::SearchByFilePath(CSearchInfo& sInfo, const std::wstring& searchR
     }
 
     boost::match_results<const CharT*>         whatC;
-    boost::basic_regex<CharT>                  regEx            = boost::basic_regex<CharT>(expr, syntaxFlags);
-    boost::match_flag_type                     mFlags           = static_cast<boost::match_flag_type>(matchFlags);
+    boost::basic_regex<CharT>                  regEx        = boost::basic_regex<CharT>(expr, syntaxFlags);
+    boost::match_flag_type                     mFlags       = static_cast<boost::match_flag_type>(matchFlags);
 
-    size_t                                     count            = workSize / sizeof(CharT);
-    size_t                                     remainder        = count % (SEARCHBLOCKSIZE / sizeof(CharT));
-    const CharT*                               startIter        = start;
-    const CharT*                               blockEnd         = start + remainder;
+    size_t                                     count        = workSize / sizeof(CharT);
+    size_t                                     remainder    = count % (SEARCHBLOCKSIZE / sizeof(CharT));
+    const CharT*                               startIter    = start;
+    const CharT*                               blockEnd     = start + remainder;
 
-    int                                        nFound           = 0;
-    std::wstring                               filePathTemp     = sInfo.filePath + L".grepwinreplaced";
+    int                                        nFound       = 0;
+    std::wstring                               filePathTemp = sInfo.filePath + L".grepwinreplaced";
     std::basic_filebuf<char>                   outFileBufA;
-    std::basic_string<CharT>                   repl = ConvertToString<CharT>(replaceExpression, sInfo.encoding);
+    std::basic_string<CharT>                   repl = ConvertToString<CharT>(replaceExpression, sInfo.encoding, sInfo.codePage);
     RegexReplaceFormatter<CharT, const CharT*> replaceFmt(repl);
     if (m_bReplace) // synchronize Replace and Search for cancellation and reducing repetitive work on huge files
     {
@@ -4925,7 +5027,7 @@ int CSearchDlg::SearchByFilePath(CSearchInfo& sInfo, const std::wstring& searchR
         }
         else
         {
-            std::basic_string<CharT> filePathA = ConvertToString<CharT>(sInfo.filePath, sInfo.encoding);
+            std::basic_string<CharT> filePathA = ConvertToString<CharT>(sInfo.filePath, sInfo.encoding, sInfo.codePage);
             replaceFmt.SetReplacePair("${filepath}", filePathA);
             std::string fileNameFullA = filePathA.substr(filePathA.find_last_of('\\') + 1);
             auto        dotPosA       = fileNameFullA.find_last_of('.');
@@ -5035,11 +5137,11 @@ int CSearchDlg::SearchByFilePath(CSearchInfo& sInfo, const std::wstring& searchR
                 sInfo.matchColumnsNumbers[mp] = textOffset.ColumnFromPosition(pos, sInfo.matchLinesNumbers[mp]);
                 auto linePos                  = textOffset.PositionsFromLine(sInfo.matchLinesNumbers[mp]);
                 auto lineStart                = std::get<0>(linePos);
-                auto lineEnd                  = std::get<1>(linePos);   // the next start
-                if (lineEnd > lineStart)                                // exclude EOF
+                auto lineEnd                  = std::get<1>(linePos); // the next start
+                if (lineEnd > lineStart)                              // exclude EOF
                     lineEnd++;
-                auto lineLength               = lineEnd - lineStart;
-                pos                           = sInfo.matchLinesNumbers[mp];
+                auto lineLength = lineEnd - lineStart;
+                pos             = sInfo.matchLinesNumbers[mp];
                 if (lineLength > 0 && lineLength < 4096) // ignore lines longer than 4kb
                 {
                     if constexpr (std::is_same_v<CharT, wchar_t>)
@@ -5185,10 +5287,47 @@ void CSearchDlg::SearchFile(CSearchInfo sInfo, const std::wstring& searchRoot)
         const auto   nNullCount = GetNullbyteCountForBinary(sInfo.fileSize);
         if (nNullCount > 0)
             textFile.SetNullbyteCountForBinary(nNullCount);
+        textFile.SetCodePageCallback([](const BYTE* buf, DWORD bufSize) {
+            int  bytesConsumed = 0;
+            bool isReliable    = false;
+            UINT encoding      = CP_ACP;
+            auto enc           = CompactEncDet::DetectEncoding(reinterpret_cast<const char*>(buf),
+                                                               bufSize,
+                                                               nullptr, nullptr, nullptr,
+                                                               Encoding::UNKNOWN_ENCODING,
+                                                               Language::UNKNOWN_LANGUAGE,
+                                                               CompactEncDet::QUERY_CORPUS,
+                                                               true,
+                                                               &bytesConsumed,
+                                                               &isReliable);
+            if (isReliable)
+            {
+                Microsoft::WRL::ComPtr<IMultiLanguage> ml;
+                if (SUCCEEDED(CoCreateInstance(CLSID_CMultiLanguage, nullptr,
+                                               CLSCTX_ALL,
+                                               IID_IMultiLanguage, (void**)&ml)))
+                {
+                    auto         charset = MimeEncodingName(enc);
+                    MIMECSETINFO charsetInfo{};
+                    _bstr_t      wCs = CUnicodeUtils::StdGetUnicode(charset).c_str();
+                    if (SUCCEEDED(ml->GetCharsetInfo(wCs, &charsetInfo)))
+                    {
+                        encoding = charsetInfo.uiInternetEncoding;
+                    }
+                    else if (encodings.contains(charset))
+                    {
+                        encoding = encodings.at(charset);
+                    }
+                }
+            }
+
+            return encoding;
+        });
         bLoadResult = textFile.Load(sInfo.filePath.c_str(), type, m_bUTF8, m_cancelled);
     }
 
     sInfo.encoding = type;
+    sInfo.codePage = textFile.GetCodePage();
     int nCount     = -1; // -1: skipped/failed; 0: searched, but 0 matches; > 0: got matches
     if (m_cancelled)     // big file
     {
@@ -5273,7 +5412,7 @@ void CSearchDlg::SearchFile(CSearchInfo sInfo, const std::wstring& searchRoot)
                     // Windows prefers UTF8 now.
                     encodingTries = {CTextFile::UTF8, CTextFile::Ansi};
                 }
-                    break;
+                break;
                 case CTextFile::UTF8:
                 case CTextFile::Ansi:
                     encodingTries = {type};
@@ -5286,7 +5425,7 @@ void CSearchDlg::SearchFile(CSearchInfo sInfo, const std::wstring& searchRoot)
                 sInfo.encoding = assumption;
                 try
                 {
-                    nCount = SearchByFilePath<char>(sInfo, searchRoot, searchExpression, replaceExpression, syntaxFlags, matchFlags, false);
+                    nCount          = SearchByFilePath<char>(sInfo, searchRoot, searchExpression, replaceExpression, syntaxFlags, matchFlags, false);
                     sInfo.exception = L"";
                 }
                 catch (const std::exception& ex)

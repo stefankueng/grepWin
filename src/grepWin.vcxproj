@@ -157,7 +157,7 @@
   </PropertyGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
     <ClCompile>
-      <AdditionalIncludeDirectories>..\sktoolslib;last</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>..\ext\sktoolslib;..\ext\compact_enc_det;last</AdditionalIncludeDirectories>
       <BasicRuntimeChecks>EnableFastChecks</BasicRuntimeChecks>
       <DebugInformationFormat>EditAndContinue</DebugInformationFormat>
       <Optimization>Disabled</Optimization>
@@ -185,7 +185,7 @@
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
     <ClCompile>
-      <AdditionalIncludeDirectories>..\sktoolslib;last</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>..\ext\sktoolslib;..\ext\compact_enc_det;last</AdditionalIncludeDirectories>
       <BasicRuntimeChecks>EnableFastChecks</BasicRuntimeChecks>
       <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
       <Optimization>Disabled</Optimization>
@@ -212,7 +212,7 @@
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|ARM64'">
     <ClCompile>
-      <AdditionalIncludeDirectories>..\sktoolslib;last</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>..\ext\sktoolslib;..\ext\compact_enc_det;last</AdditionalIncludeDirectories>
       <BasicRuntimeChecks>EnableFastChecks</BasicRuntimeChecks>
       <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
       <Optimization>Disabled</Optimization>
@@ -239,7 +239,7 @@
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
     <ClCompile>
-      <AdditionalIncludeDirectories>..\sktoolslib;last</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>..\ext\sktoolslib;..\ext\compact_enc_det;last</AdditionalIncludeDirectories>
       <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
       <EnableEnhancedInstructionSet>NoExtensions</EnableEnhancedInstructionSet>
       <FunctionLevelLinking>true</FunctionLevelLinking>
@@ -271,7 +271,7 @@
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
     <ClCompile>
-      <AdditionalIncludeDirectories>..\sktoolslib;last</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>..\ext\sktoolslib;..\ext\compact_enc_det;last</AdditionalIncludeDirectories>
       <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
       <FunctionLevelLinking>true</FunctionLevelLinking>
       <MultiProcessorCompilation>true</MultiProcessorCompilation>
@@ -301,7 +301,7 @@
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|ARM64'">
     <ClCompile>
-      <AdditionalIncludeDirectories>..\sktoolslib;last</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>..\ext\sktoolslib;..\ext\compact_enc_det;last</AdditionalIncludeDirectories>
       <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
       <FunctionLevelLinking>true</FunctionLevelLinking>
       <MultiProcessorCompilation>true</MultiProcessorCompilation>
@@ -330,35 +330,35 @@
     </ResourceCompile>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClCompile Include="..\sktoolslib\AeroControls.cpp" />
-    <ClCompile Include="..\sktoolslib\AeroGlass.cpp" />
-    <ClCompile Include="..\sktoolslib\AutoComplete.cpp" />
-    <ClCompile Include="..\sktoolslib\BaseDialog.cpp" />
-    <ClCompile Include="..\sktoolslib\BaseWindow.cpp" />
-    <ClCompile Include="..\sktoolslib\BrowseFolder.cpp" />
-    <ClCompile Include="..\sktoolslib\CmdLineParser.cpp" />
-    <ClCompile Include="..\sktoolslib\DarkModeHelper.cpp" />
-    <ClCompile Include="..\sktoolslib\DebugOutput.cpp" />
-    <ClCompile Include="..\sktoolslib\DirFileEnum.cpp" />
-    <ClCompile Include="..\sktoolslib\DlgResizer.cpp" />
-    <ClCompile Include="..\sktoolslib\DropFiles.cpp" />
-    <ClCompile Include="..\sktoolslib\EditDoubleClick.cpp" />
-    <ClCompile Include="..\sktoolslib\FileDropTarget.cpp" />
-    <ClCompile Include="..\sktoolslib\Hash.cpp" />
-    <ClCompile Include="..\sktoolslib\InfoRtfDialog.cpp" />
-    <ClCompile Include="..\sktoolslib\Language.cpp" />
-    <ClCompile Include="..\sktoolslib\Monitor.cpp" />
-    <ClCompile Include="..\sktoolslib\PackageRegistration.cpp" />
-    <ClCompile Include="..\sktoolslib\PathUtils.cpp" />
-    <ClCompile Include="..\sktoolslib\PreserveChdir.cpp" />
-    <ClCompile Include="..\sktoolslib\RegHistory.cpp" />
-    <ClCompile Include="..\sktoolslib\Registry.cpp" />
-    <ClCompile Include="..\sktoolslib\StringUtils.cpp" />
-    <ClCompile Include="..\sktoolslib\SysImageList.cpp" />
-    <ClCompile Include="..\sktoolslib\SysInfo.cpp" />
-    <ClCompile Include="..\sktoolslib\TempFile.cpp" />
-    <ClCompile Include="..\sktoolslib\TextFile.cpp" />
-    <ClCompile Include="..\sktoolslib\UnicodeUtils.cpp" />
+    <ClCompile Include="..\ext\sktoolslib\AeroControls.cpp" />
+    <ClCompile Include="..\ext\sktoolslib\AeroGlass.cpp" />
+    <ClCompile Include="..\ext\sktoolslib\AutoComplete.cpp" />
+    <ClCompile Include="..\ext\sktoolslib\BaseDialog.cpp" />
+    <ClCompile Include="..\ext\sktoolslib\BaseWindow.cpp" />
+    <ClCompile Include="..\ext\sktoolslib\BrowseFolder.cpp" />
+    <ClCompile Include="..\ext\sktoolslib\CmdLineParser.cpp" />
+    <ClCompile Include="..\ext\sktoolslib\DarkModeHelper.cpp" />
+    <ClCompile Include="..\ext\sktoolslib\DebugOutput.cpp" />
+    <ClCompile Include="..\ext\sktoolslib\DirFileEnum.cpp" />
+    <ClCompile Include="..\ext\sktoolslib\DlgResizer.cpp" />
+    <ClCompile Include="..\ext\sktoolslib\DropFiles.cpp" />
+    <ClCompile Include="..\ext\sktoolslib\EditDoubleClick.cpp" />
+    <ClCompile Include="..\ext\sktoolslib\FileDropTarget.cpp" />
+    <ClCompile Include="..\ext\sktoolslib\Hash.cpp" />
+    <ClCompile Include="..\ext\sktoolslib\InfoRtfDialog.cpp" />
+    <ClCompile Include="..\ext\sktoolslib\Language.cpp" />
+    <ClCompile Include="..\ext\sktoolslib\Monitor.cpp" />
+    <ClCompile Include="..\ext\sktoolslib\PackageRegistration.cpp" />
+    <ClCompile Include="..\ext\sktoolslib\PathUtils.cpp" />
+    <ClCompile Include="..\ext\sktoolslib\PreserveChdir.cpp" />
+    <ClCompile Include="..\ext\sktoolslib\RegHistory.cpp" />
+    <ClCompile Include="..\ext\sktoolslib\Registry.cpp" />
+    <ClCompile Include="..\ext\sktoolslib\StringUtils.cpp" />
+    <ClCompile Include="..\ext\sktoolslib\SysImageList.cpp" />
+    <ClCompile Include="..\ext\sktoolslib\SysInfo.cpp" />
+    <ClCompile Include="..\ext\sktoolslib\TempFile.cpp" />
+    <ClCompile Include="..\ext\sktoolslib\TextFile.cpp" />
+    <ClCompile Include="..\ext\sktoolslib\UnicodeUtils.cpp" />
     <ClCompile Include="AboutDlg.cpp" />
     <ClCompile Include="Bookmarks.cpp" />
     <ClCompile Include="BookmarksDlg.cpp" />
@@ -378,39 +378,39 @@
     <ClCompile Include="Theme.cpp" />
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="..\sktoolslib\AeroControls.h" />
-    <ClInclude Include="..\sktoolslib\AeroGlass.h" />
-    <ClInclude Include="..\sktoolslib\AutoComplete.h" />
-    <ClInclude Include="..\sktoolslib\BaseDialog.h" />
-    <ClInclude Include="..\sktoolslib\BaseWindow.h" />
-    <ClInclude Include="..\sktoolslib\BrowseFolder.h" />
-    <ClInclude Include="..\sktoolslib\CmdLineParser.h" />
-    <ClInclude Include="..\sktoolslib\DarkModeHelper.h" />
-    <ClInclude Include="..\sktoolslib\DebugOutput.h" />
-    <ClInclude Include="..\sktoolslib\DirFileEnum.h" />
-    <ClInclude Include="..\sktoolslib\DlgResizer.h" />
-    <ClInclude Include="..\sktoolslib\DPIAware.h" />
-    <ClInclude Include="..\sktoolslib\DropFiles.h" />
-    <ClInclude Include="..\sktoolslib\EditDoubleClick.h" />
-    <ClInclude Include="..\sktoolslib\FileDropTarget.h" />
-    <ClInclude Include="..\sktoolslib\Hash.h" />
-    <ClInclude Include="..\sktoolslib\InfoRtfDialog.h" />
-    <ClInclude Include="..\sktoolslib\Language.h" />
-    <ClInclude Include="..\sktoolslib\maxpath.h" />
-    <ClInclude Include="..\sktoolslib\Monitor.h" />
-    <ClInclude Include="..\sktoolslib\PackageRegistration.h" />
-    <ClInclude Include="..\sktoolslib\PathUtils.h" />
-    <ClInclude Include="..\sktoolslib\PreserveChdir.h" />
-    <ClInclude Include="..\sktoolslib\RegHistory.h" />
-    <ClInclude Include="..\sktoolslib\Registry.h" />
-    <ClInclude Include="..\sktoolslib\ResString.h" />
-    <ClInclude Include="..\sktoolslib\StringUtils.h" />
-    <ClInclude Include="..\sktoolslib\SysImageList.h" />
-    <ClInclude Include="..\sktoolslib\SysInfo.h" />
-    <ClInclude Include="..\sktoolslib\TempFile.h" />
-    <ClInclude Include="..\sktoolslib\TextFile.h" />
-    <ClInclude Include="..\sktoolslib\ThreadPool.h" />
-    <ClInclude Include="..\sktoolslib\UnicodeUtils.h" />
+    <ClInclude Include="..\ext\sktoolslib\AeroControls.h" />
+    <ClInclude Include="..\ext\sktoolslib\AeroGlass.h" />
+    <ClInclude Include="..\ext\sktoolslib\AutoComplete.h" />
+    <ClInclude Include="..\ext\sktoolslib\BaseDialog.h" />
+    <ClInclude Include="..\ext\sktoolslib\BaseWindow.h" />
+    <ClInclude Include="..\ext\sktoolslib\BrowseFolder.h" />
+    <ClInclude Include="..\ext\sktoolslib\CmdLineParser.h" />
+    <ClInclude Include="..\ext\sktoolslib\DarkModeHelper.h" />
+    <ClInclude Include="..\ext\sktoolslib\DebugOutput.h" />
+    <ClInclude Include="..\ext\sktoolslib\DirFileEnum.h" />
+    <ClInclude Include="..\ext\sktoolslib\DlgResizer.h" />
+    <ClInclude Include="..\ext\sktoolslib\DPIAware.h" />
+    <ClInclude Include="..\ext\sktoolslib\DropFiles.h" />
+    <ClInclude Include="..\ext\sktoolslib\EditDoubleClick.h" />
+    <ClInclude Include="..\ext\sktoolslib\FileDropTarget.h" />
+    <ClInclude Include="..\ext\sktoolslib\Hash.h" />
+    <ClInclude Include="..\ext\sktoolslib\InfoRtfDialog.h" />
+    <ClInclude Include="..\ext\sktoolslib\Language.h" />
+    <ClInclude Include="..\ext\sktoolslib\maxpath.h" />
+    <ClInclude Include="..\ext\sktoolslib\Monitor.h" />
+    <ClInclude Include="..\ext\sktoolslib\PackageRegistration.h" />
+    <ClInclude Include="..\ext\sktoolslib\PathUtils.h" />
+    <ClInclude Include="..\ext\sktoolslib\PreserveChdir.h" />
+    <ClInclude Include="..\ext\sktoolslib\RegHistory.h" />
+    <ClInclude Include="..\ext\sktoolslib\Registry.h" />
+    <ClInclude Include="..\ext\sktoolslib\ResString.h" />
+    <ClInclude Include="..\ext\sktoolslib\StringUtils.h" />
+    <ClInclude Include="..\ext\sktoolslib\SysImageList.h" />
+    <ClInclude Include="..\ext\sktoolslib\SysInfo.h" />
+    <ClInclude Include="..\ext\sktoolslib\TempFile.h" />
+    <ClInclude Include="..\ext\sktoolslib\TextFile.h" />
+    <ClInclude Include="..\ext\sktoolslib\ThreadPool.h" />
+    <ClInclude Include="..\ext\sktoolslib\UnicodeUtils.h" />
     <ClInclude Include="AboutDlg.h" />
     <ClInclude Include="Bookmarks.h" />
     <ClInclude Include="BookmarksDlg.h" />
@@ -450,6 +450,11 @@
   </ItemGroup>
   <ItemGroup>
     <Manifest Include="compatibility.manifest" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\ext\compact_enc_det.vcxproj">
+      <Project>{76f5b9bf-002b-4244-b3f6-cc5ae0d0b35f}</Project>
+    </ProjectReference>
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

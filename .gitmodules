@@ -1,4 +1,7 @@
 [submodule "sktoolslib"]
-	path = sktoolslib
+	path = ext/sktoolslib
 	url = https://github.com/stefankueng/sktoolslib.git
 	branch = main
+[submodule "ext/compact_enc_det"]
+	path = ext/compact_enc_det
+	url = https://github.com/google/compact_enc_det.git

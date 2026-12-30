@@ -57,100 +57,100 @@
     <ClCompile Include="Settings.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="..\sktoolslib\Registry.cpp">
+    <ClCompile Include="..\ext\sktoolslib\Registry.cpp">
       <Filter>sktoolslib</Filter>
     </ClCompile>
-    <ClCompile Include="..\sktoolslib\StringUtils.cpp">
+    <ClCompile Include="..\ext\sktoolslib\StringUtils.cpp">
       <Filter>sktoolslib</Filter>
     </ClCompile>
-    <ClCompile Include="..\sktoolslib\SysImageList.cpp">
+    <ClCompile Include="..\ext\sktoolslib\SysImageList.cpp">
       <Filter>sktoolslib</Filter>
     </ClCompile>
-    <ClCompile Include="..\sktoolslib\SysInfo.cpp">
+    <ClCompile Include="..\ext\sktoolslib\SysInfo.cpp">
       <Filter>sktoolslib</Filter>
     </ClCompile>
-    <ClCompile Include="..\sktoolslib\TextFile.cpp">
+    <ClCompile Include="..\ext\sktoolslib\TextFile.cpp">
       <Filter>sktoolslib</Filter>
     </ClCompile>
-    <ClCompile Include="..\sktoolslib\UnicodeUtils.cpp">
+    <ClCompile Include="..\ext\sktoolslib\UnicodeUtils.cpp">
       <Filter>sktoolslib</Filter>
     </ClCompile>
-    <ClCompile Include="..\sktoolslib\AeroControls.cpp">
+    <ClCompile Include="..\ext\sktoolslib\AeroControls.cpp">
       <Filter>sktoolslib</Filter>
     </ClCompile>
-    <ClCompile Include="..\sktoolslib\AeroGlass.cpp">
+    <ClCompile Include="..\ext\sktoolslib\AeroGlass.cpp">
       <Filter>sktoolslib</Filter>
     </ClCompile>
-    <ClCompile Include="..\sktoolslib\AutoComplete.cpp">
+    <ClCompile Include="..\ext\sktoolslib\AutoComplete.cpp">
       <Filter>sktoolslib</Filter>
     </ClCompile>
-    <ClCompile Include="..\sktoolslib\BaseDialog.cpp">
+    <ClCompile Include="..\ext\sktoolslib\BaseDialog.cpp">
       <Filter>sktoolslib</Filter>
     </ClCompile>
-    <ClCompile Include="..\sktoolslib\BaseWindow.cpp">
+    <ClCompile Include="..\ext\sktoolslib\BaseWindow.cpp">
       <Filter>sktoolslib</Filter>
     </ClCompile>
-    <ClCompile Include="..\sktoolslib\BrowseFolder.cpp">
+    <ClCompile Include="..\ext\sktoolslib\BrowseFolder.cpp">
       <Filter>sktoolslib</Filter>
     </ClCompile>
-    <ClCompile Include="..\sktoolslib\CmdLineParser.cpp">
+    <ClCompile Include="..\ext\sktoolslib\CmdLineParser.cpp">
       <Filter>sktoolslib</Filter>
     </ClCompile>
-    <ClCompile Include="..\sktoolslib\DirFileEnum.cpp">
+    <ClCompile Include="..\ext\sktoolslib\DirFileEnum.cpp">
       <Filter>sktoolslib</Filter>
     </ClCompile>
-    <ClCompile Include="..\sktoolslib\DlgResizer.cpp">
+    <ClCompile Include="..\ext\sktoolslib\DlgResizer.cpp">
       <Filter>sktoolslib</Filter>
     </ClCompile>
-    <ClCompile Include="..\sktoolslib\DropFiles.cpp">
+    <ClCompile Include="..\ext\sktoolslib\DropFiles.cpp">
       <Filter>sktoolslib</Filter>
     </ClCompile>
-    <ClCompile Include="..\sktoolslib\EditDoubleClick.cpp">
+    <ClCompile Include="..\ext\sktoolslib\EditDoubleClick.cpp">
       <Filter>sktoolslib</Filter>
     </ClCompile>
-    <ClCompile Include="..\sktoolslib\FileDropTarget.cpp">
+    <ClCompile Include="..\ext\sktoolslib\FileDropTarget.cpp">
       <Filter>sktoolslib</Filter>
     </ClCompile>
-    <ClCompile Include="..\sktoolslib\RegHistory.cpp">
+    <ClCompile Include="..\ext\sktoolslib\RegHistory.cpp">
       <Filter>sktoolslib</Filter>
     </ClCompile>
     <ClCompile Include="ShellContextMenu.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="..\sktoolslib\Language.cpp">
+    <ClCompile Include="..\ext\sktoolslib\Language.cpp">
       <Filter>sktoolslib</Filter>
     </ClCompile>
-    <ClCompile Include="..\sktoolslib\PathUtils.cpp">
+    <ClCompile Include="..\ext\sktoolslib\PathUtils.cpp">
       <Filter>sktoolslib</Filter>
     </ClCompile>
-    <ClCompile Include="..\sktoolslib\DebugOutput.cpp">
+    <ClCompile Include="..\ext\sktoolslib\DebugOutput.cpp">
       <Filter>sktoolslib</Filter>
     </ClCompile>
-    <ClCompile Include="..\sktoolslib\DarkModeHelper.cpp">
+    <ClCompile Include="..\ext\sktoolslib\DarkModeHelper.cpp">
       <Filter>sktoolslib</Filter>
     </ClCompile>
     <ClCompile Include="Theme.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="..\sktoolslib\PreserveChdir.cpp">
+    <ClCompile Include="..\ext\sktoolslib\PreserveChdir.cpp">
       <Filter>sktoolslib</Filter>
     </ClCompile>
-    <ClCompile Include="..\sktoolslib\TempFile.cpp">
+    <ClCompile Include="..\ext\sktoolslib\TempFile.cpp">
       <Filter>sktoolslib</Filter>
     </ClCompile>
-    <ClCompile Include="..\sktoolslib\Monitor.cpp">
+    <ClCompile Include="..\ext\sktoolslib\Monitor.cpp">
       <Filter>sktoolslib</Filter>
     </ClCompile>
-    <ClCompile Include="..\sktoolslib\Hash.cpp">
+    <ClCompile Include="..\ext\sktoolslib\Hash.cpp">
       <Filter>sktoolslib</Filter>
     </ClCompile>
-    <ClCompile Include="..\sktoolslib\InfoRtfDialog.cpp">
+    <ClCompile Include="..\ext\sktoolslib\InfoRtfDialog.cpp">
       <Filter>sktoolslib</Filter>
     </ClCompile>
     <ClCompile Include="NewlinesDlg.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="..\sktoolslib\PackageRegistration.cpp">
+    <ClCompile Include="..\ext\sktoolslib\PackageRegistration.cpp">
       <Filter>sktoolslib</Filter>
     </ClCompile>
   </ItemGroup>
@@ -194,109 +194,109 @@
     <ClInclude Include="LineData.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="..\sktoolslib\Registry.h">
+    <ClInclude Include="..\ext\sktoolslib\Registry.h">
       <Filter>sktoolslib</Filter>
     </ClInclude>
-    <ClInclude Include="..\sktoolslib\StringUtils.h">
+    <ClInclude Include="..\ext\sktoolslib\StringUtils.h">
       <Filter>sktoolslib</Filter>
     </ClInclude>
-    <ClInclude Include="..\sktoolslib\SysImageList.h">
+    <ClInclude Include="..\ext\sktoolslib\SysImageList.h">
       <Filter>sktoolslib</Filter>
     </ClInclude>
-    <ClInclude Include="..\sktoolslib\SysInfo.h">
+    <ClInclude Include="..\ext\sktoolslib\SysInfo.h">
       <Filter>sktoolslib</Filter>
     </ClInclude>
-    <ClInclude Include="..\sktoolslib\TextFile.h">
+    <ClInclude Include="..\ext\sktoolslib\TextFile.h">
       <Filter>sktoolslib</Filter>
     </ClInclude>
-    <ClInclude Include="..\sktoolslib\UnicodeUtils.h">
+    <ClInclude Include="..\ext\sktoolslib\UnicodeUtils.h">
       <Filter>sktoolslib</Filter>
     </ClInclude>
-    <ClInclude Include="..\sktoolslib\AeroControls.h">
+    <ClInclude Include="..\ext\sktoolslib\AeroControls.h">
       <Filter>sktoolslib</Filter>
     </ClInclude>
-    <ClInclude Include="..\sktoolslib\AeroGlass.h">
+    <ClInclude Include="..\ext\sktoolslib\AeroGlass.h">
       <Filter>sktoolslib</Filter>
     </ClInclude>
-    <ClInclude Include="..\sktoolslib\AutoComplete.h">
+    <ClInclude Include="..\ext\sktoolslib\AutoComplete.h">
       <Filter>sktoolslib</Filter>
     </ClInclude>
-    <ClInclude Include="..\sktoolslib\BaseDialog.h">
+    <ClInclude Include="..\ext\sktoolslib\BaseDialog.h">
       <Filter>sktoolslib</Filter>
     </ClInclude>
-    <ClInclude Include="..\sktoolslib\BaseWindow.h">
+    <ClInclude Include="..\ext\sktoolslib\BaseWindow.h">
       <Filter>sktoolslib</Filter>
     </ClInclude>
-    <ClInclude Include="..\sktoolslib\BrowseFolder.h">
+    <ClInclude Include="..\ext\sktoolslib\BrowseFolder.h">
       <Filter>sktoolslib</Filter>
     </ClInclude>
-    <ClInclude Include="..\sktoolslib\CmdLineParser.h">
+    <ClInclude Include="..\ext\sktoolslib\CmdLineParser.h">
       <Filter>sktoolslib</Filter>
     </ClInclude>
-    <ClInclude Include="..\sktoolslib\DirFileEnum.h">
+    <ClInclude Include="..\ext\sktoolslib\DirFileEnum.h">
       <Filter>sktoolslib</Filter>
     </ClInclude>
-    <ClInclude Include="..\sktoolslib\DlgResizer.h">
+    <ClInclude Include="..\ext\sktoolslib\DlgResizer.h">
       <Filter>sktoolslib</Filter>
     </ClInclude>
-    <ClInclude Include="..\sktoolslib\DropFiles.h">
+    <ClInclude Include="..\ext\sktoolslib\DropFiles.h">
       <Filter>sktoolslib</Filter>
     </ClInclude>
-    <ClInclude Include="..\sktoolslib\EditDoubleClick.h">
+    <ClInclude Include="..\ext\sktoolslib\EditDoubleClick.h">
       <Filter>sktoolslib</Filter>
     </ClInclude>
-    <ClInclude Include="..\sktoolslib\FileDropTarget.h">
+    <ClInclude Include="..\ext\sktoolslib\FileDropTarget.h">
       <Filter>sktoolslib</Filter>
     </ClInclude>
-    <ClInclude Include="..\sktoolslib\maxpath.h">
+    <ClInclude Include="..\ext\sktoolslib\maxpath.h">
       <Filter>sktoolslib</Filter>
     </ClInclude>
-    <ClInclude Include="..\sktoolslib\RegHistory.h">
+    <ClInclude Include="..\ext\sktoolslib\RegHistory.h">
       <Filter>sktoolslib</Filter>
     </ClInclude>
     <ClInclude Include="ShellContextMenu.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="..\sktoolslib\Language.h">
+    <ClInclude Include="..\ext\sktoolslib\Language.h">
       <Filter>sktoolslib</Filter>
     </ClInclude>
-    <ClInclude Include="..\sktoolslib\ResString.h">
+    <ClInclude Include="..\ext\sktoolslib\ResString.h">
       <Filter>sktoolslib</Filter>
     </ClInclude>
-    <ClInclude Include="..\sktoolslib\PathUtils.h">
+    <ClInclude Include="..\ext\sktoolslib\PathUtils.h">
       <Filter>sktoolslib</Filter>
     </ClInclude>
-    <ClInclude Include="..\sktoolslib\DebugOutput.h">
+    <ClInclude Include="..\ext\sktoolslib\DebugOutput.h">
       <Filter>sktoolslib</Filter>
     </ClInclude>
-    <ClInclude Include="..\sktoolslib\DarkModeHelper.h">
+    <ClInclude Include="..\ext\sktoolslib\DarkModeHelper.h">
       <Filter>sktoolslib</Filter>
     </ClInclude>
     <ClInclude Include="Theme.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="..\sktoolslib\ThreadPool.h">
+    <ClInclude Include="..\ext\sktoolslib\ThreadPool.h">
       <Filter>sktoolslib</Filter>
     </ClInclude>
     <ClInclude Include="COMPtrs.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="..\sktoolslib\PreserveChdir.h">
+    <ClInclude Include="..\ext\sktoolslib\PreserveChdir.h">
       <Filter>sktoolslib</Filter>
     </ClInclude>
-    <ClInclude Include="..\sktoolslib\TempFile.h">
+    <ClInclude Include="..\ext\sktoolslib\TempFile.h">
       <Filter>sktoolslib</Filter>
     </ClInclude>
-    <ClInclude Include="..\sktoolslib\Monitor.h">
+    <ClInclude Include="..\ext\sktoolslib\Monitor.h">
       <Filter>sktoolslib</Filter>
     </ClInclude>
-    <ClInclude Include="..\sktoolslib\Hash.h">
+    <ClInclude Include="..\ext\sktoolslib\Hash.h">
       <Filter>sktoolslib</Filter>
     </ClInclude>
-    <ClInclude Include="..\sktoolslib\InfoRtfDialog.h">
+    <ClInclude Include="..\ext\sktoolslib\InfoRtfDialog.h">
       <Filter>sktoolslib</Filter>
     </ClInclude>
-    <ClInclude Include="..\sktoolslib\DPIAware.h">
+    <ClInclude Include="..\ext\sktoolslib\DPIAware.h">
       <Filter>sktoolslib</Filter>
     </ClInclude>
     <ClInclude Include="TextOffset.h">
@@ -305,7 +305,7 @@
     <ClInclude Include="NewlinesDlg.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="..\sktoolslib\PackageRegistration.h">
+    <ClInclude Include="..\ext\sktoolslib\PackageRegistration.h">
       <Filter>sktoolslib</Filter>
     </ClInclude>
   </ItemGroup>

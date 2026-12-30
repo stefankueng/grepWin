@@ -18,6 +18,7 @@
       <BuildType Project="Release" />
     </Project>
   </Folder>
+  <Project Path="ext/compact_enc_det.vcxproj" Id="76f5b9bf-002b-4244-b3f6-cc5ae0d0b35f" />
   <Project Path="src/ExplorerCommandVerb/ExplorerCommandVerb.vcxproj" Id="585a1606-dc66-49ba-bffb-e6f0b63a66bf" />
   <Project Path="src/grepWin.vcxproj" Id="0049f8cf-1bec-4e6e-b457-0187a33ad522" />
 </Solution>

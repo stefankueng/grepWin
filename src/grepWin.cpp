@@ -1,6 +1,6 @@
 // grepWin - regex search and replace for Windows
 
-// Copyright (C) 2007-2008, 2010-2023, 2025 - Stefan Kueng
+// Copyright (C) 2007-2008, 2010-2023, 2025-2026 - Stefan Kueng
 
 // This program is free software; you can redistribute it and/or
 // modify it under the terms of the GNU General Public License
@@ -28,7 +28,7 @@
 #include "PackageRegistration.h"
 #pragma warning(push)
 #pragma warning(disable : 4458) // declaration of 'xxx' hides class member
-#include "../sktoolslib/OnOutOfScope.h"
+#include "../ext/sktoolslib/OnOutOfScope.h"
 
 #include <gdiplus.h>
 #pragma warning(pop)
