@@ -4541,7 +4541,11 @@ int CSearchDlg::SearchOnTextFile(CSearchInfo& sInfo, const std::wstring& searchR
                 if (startIter == whatC[0].first) // ^$
                 {
                     if (startIter < blockEnd)
+                    {
+                        if (m_bReplace)
+                            replaced.push_back(*startIter); // the next match starts behind this char
                         ++startIter;
+                    }
                 }
             }
             else
@@ -5106,7 +5110,11 @@ int CSearchDlg::SearchByFilePath(CSearchInfo& sInfo, const std::wstring& searchR
                 if (startIter == whatC[0].first) // ^$
                 {
                     if (startIter < blockEnd)
+                    {
+                        if (m_bReplace)
+                            outFileBufA.sputn(reinterpret_cast<const char*>(startIter), sizeof(CharT)); // the next match starts behind this char
                         ++startIter;
+                    }
                 }
             }
             else

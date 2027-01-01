@@ -68,6 +68,7 @@ public:
     void  SetFileMask(const std::wstring& mask, bool reg);
     void  SetDirExcludeRegexMask(const std::wstring& mask);
     void  SetReplaceWith(const std::wstring& replace) { m_replaceString = replace; }
+    void  SetReplace(bool bSet) { m_bReplace = bSet; }
     void  SetUseRegex(bool reg);
     void  SetPreset(const std::wstring& preset);
     void  SetCaseSensitive(bool bSet);
