@@ -5149,7 +5149,7 @@ int CSearchDlg::SearchByFilePath(CSearchInfo& sInfo, const std::wstring& searchR
             bAdopt = true;
             if (dropSize > 0 && !m_cancelled)
             {
-                outFileBufA.sputc(inData[inSize - 2]);
+                outFileBufA.sputc(inData[inSize - 1]);
             }
         }
         outFileBufA.close(); // reduce memory ASAP for huge files

@@ -145,6 +145,13 @@ TEST(Replace, KeepsTheCharsAfterEmptyMatches)
     }
 }
 
+TEST(Replace, KeepsTheLastByteBehindUtf16Text)
+{
+    const std::string one("o\0n\0e\0\x07", 7);
+    const std::string two("t\0w\0o\0\x07", 7);
+    EXPECT_EQ(ReplaceInFile(one, L"one", L"two", true), two);
+}
+
 int wmain(int argc, wchar_t** argv)
 {
     testing::InitGoogleTest(&argc, argv);
