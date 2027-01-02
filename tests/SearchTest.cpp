@@ -4,6 +4,7 @@
 #include <gtest/gtest.h>
 
 #include <filesystem>
+#include <fstream>
 #include <map>
 #include <set>
 
@@ -67,6 +68,33 @@ std::filesystem::path FindTestData(const std::wstring& name)
     }
     return {};
 }
+
+/// writes the content to a file, runs the real replace of the search dialog on it and returns the new content
+std::string ReplaceInFile(const std::string& content, const std::wstring& search, const std::wstring& replace, bool binary)
+{
+    const auto testDir = std::filesystem::temp_directory_path() / L"grepWinTests";
+    const auto path    = testDir / L"replace.txt";
+    std::filesystem::create_directories(testDir);
+    std::ofstream(path, std::ios::binary) << content;
+
+    CSearchRunner runner;
+    runner.SetSearchPath(testDir.wstring());
+    runner.SetSearchString(search);
+    runner.SetReplaceWith(replace);
+    runner.SetReplace(true);
+    runner.SetUseRegex(true);
+    runner.SetBinary(binary);
+    runner.SetSize(static_cast<uint64_t>(-1), 0);
+    runner.SearchThread();
+
+    std::string result;
+    {
+        std::ifstream file(path, std::ios::binary);
+        result.assign(std::istreambuf_iterator<char>(file), {});
+    }
+    std::filesystem::remove_all(testDir);
+    return result;
+}
 } // namespace
 
 TEST(Search, FindsOneCaseInsensitiveCyrillicMatchInEachFile)
@@ -104,6 +132,24 @@ TEST(Search, FindsOneCaseInsensitiveCyrillicMatchInEachFile)
         EXPECT_TRUE(found->second.exception.empty());
     }
     EXPECT_EQ(runner.results.size(), files.size());
+}
+
+TEST(Replace, KeepsTheCharsAfterEmptyMatches)
+{
+    for (const bool binary : {false, true}) // text files and binary files are replaced by different functions
+    {
+        SCOPED_TRACE(binary ? "binary" : "text");
+        EXPECT_EQ(ReplaceInFile("one\r\ntwo", L"^", L"> ", binary), "> one\r\n> two");
+        EXPECT_EQ(ReplaceInFile("one\r\ntwo", L"$", L";", binary), "one;\r\ntwo;");
+        EXPECT_EQ(ReplaceInFile("one\r\ntwo", L"(?=o)", L"-", binary), "-one\r\ntw-o");
+    }
+}
+
+TEST(Replace, KeepsTheLastByteBehindUtf16Text)
+{
+    const std::string one("o\0n\0e\0\x07", 7);
+    const std::string two("t\0w\0o\0\x07", 7);
+    EXPECT_EQ(ReplaceInFile(one, L"one", L"two", true), two);
 }
 
 int wmain(int argc, wchar_t** argv)
